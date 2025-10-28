@@ -25,7 +25,10 @@ public class Servlet extends HttpServlet {
                          HttpServletResponse response) {
         try (InputStream in = request.getInputStream()) {
             DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-            // УМЫШЛЕННО без безопасных настроек для демонстрации уязвимостей
+            // Disable external entity processing
+            final String FEATURE = "http://apache.org/xml/features/disallow-doctype-decl";
+            dbf.setFeature(FEATURE, true);
+            dbf.setXIncludeAware(false);
             DocumentBuilder db = dbf.newDocumentBuilder();
             Document doc = db.parse(in);
             String root = doc.getDocumentElement().getNodeName();
